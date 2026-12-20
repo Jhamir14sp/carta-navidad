@@ -4,3 +4,4 @@ amplify_outputs.json
 dist/
 .npm/
 .env
+package-lock.json

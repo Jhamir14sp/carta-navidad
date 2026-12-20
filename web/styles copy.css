@@ -1,0 +1,140 @@
+* { box-sizing: border-box; margin: 0; }
+html { background: #2a060c; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #3b1f1f;
+  background: radial-gradient(circle at top, #8b1e2d 0%, #4a0d16 60%, #2a060c 100%) no-repeat;
+  overflow-x: hidden;
+}
+
+.nieve {
+  position: fixed; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, #fff8, transparent),
+    radial-gradient(2px 2px at 70% 10%, #fff8, transparent),
+    radial-gradient(3px 3px at 40% 80%, #fff6, transparent),
+    radial-gradient(2px 2px at 85% 60%, #fff8, transparent),
+    radial-gradient(3px 3px at 10% 90%, #fff6, transparent);
+  background-size: 300px 300px;
+  animation: caer 12s linear infinite;
+}
+@keyframes caer { to { background-position: 0 300px; } }
+
+main { width: 100%; max-width: 580px; position: relative; transition: opacity .6s ease; }
+main.saliendo { opacity: 0; }
+
+.cargando { color: #fff; text-align: center; }
+
+.tarjeta {
+  background: #fffaf3;
+  border-radius: 20px;
+  padding: 36px 26px;
+  box-shadow: 0 20px 50px #0007;
+  text-align: center;
+}
+
+.icono { font-size: 48px; margin-bottom: 8px; }
+h1 { font-size: 28px; margin-bottom: 16px; color: #8b1e2d; line-height: 1.25; }
+.mensaje { font-size: 18px; line-height: 1.5; margin-bottom: 24px; }
+.contador { font-family: 'Courier New', monospace; font-size: 26px; font-weight: bold; color: #1f5f3a; margin-bottom: 16px; }
+.intentos { font-size: 14px; opacity: .7; }
+
+/* ---------- Carta ---------- */
+.carta { text-align: left; }
+.carta h1 { text-align: center; font-size: 30px; }
+.carta p { font-size: 18px; line-height: 1.7; margin-bottom: 16px; }
+.carta [data-parrafos] p:first-child { font-size: 20px; font-weight: bold; color: #8b1e2d; }
+.nota-intentos {
+  text-align: center; font-size: 15px !important; font-style: italic;
+  background: #fdeee6; border-radius: 12px; padding: 10px 14px; color: #8b1e2d;
+}
+.firma { text-align: right; font-style: italic; margin-top: 24px; color: #8b1e2d; }
+
+.aparecer { opacity: 0; transform: translateY(12px); animation: aparecer .9s ease forwards; }
+@keyframes aparecer { to { opacity: 1; transform: none; } }
+
+.boton {
+  display: block; width: 100%; margin-top: 28px; padding: 16px;
+  font: 600 18px system-ui, sans-serif; color: #fff;
+  background: #8b1e2d; border: 0; border-radius: 14px; cursor: pointer;
+  transition: background .3s, transform .15s, opacity .3s;
+}
+.boton:disabled { background: #c9a9a9; cursor: default; }
+.boton:not(:disabled) { animation: latido 1.6s ease-in-out infinite; }
+.boton:active:not(:disabled) { transform: scale(.97); }
+@keyframes latido { 0%,100% { box-shadow: 0 0 0 0 #8b1e2d66; } 50% { box-shadow: 0 0 0 10px #8b1e2d00; } }
+
+/* ---------- Carrusel ---------- */
+.carrusel { position: fixed; inset: 0; background: #000; z-index: 10; overflow: hidden; cursor: pointer; }
+.barras {
+  position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px;
+  display: flex; gap: 4px; z-index: 3;
+}
+.barras span { flex: 1; height: 3px; background: #fff5; border-radius: 3px; overflow: hidden; }
+.barras i { display: block; height: 100%; width: 0; background: #fff; }
+
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
+.slide.activa { opacity: 1; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+.slide .fondo {
+  display: none; position: absolute; inset: -40px;
+  background-size: cover; background-position: center;
+  filter: blur(24px) brightness(.65);
+}
+.slide.horizontal .fondo { display: block; }
+.slide.horizontal img { position: relative; object-fit: contain; }
+.slide.activa img { animation: zoom var(--dur, 4s) ease-out forwards; }
+@keyframes zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+
+.slide::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, #000b 0%, #0000 45%, #0000 80%, #0006 100%);
+}
+.slide .emoji-grande { display: none; }
+.slide.sin-foto { background: linear-gradient(135deg, var(--c1), var(--c2)); }
+.slide.sin-foto img { display: none; }
+.slide.sin-foto .emoji-grande {
+  display: grid; place-items: center; position: absolute; inset: 0 0 25% 0; font-size: 110px;
+}
+
+.pie {
+  position: absolute; left: 24px; right: 24px; bottom: max(48px, env(safe-area-inset-bottom));
+  z-index: 2; color: #fff; text-shadow: 0 2px 12px #000a;
+}
+.pie small { display: block; font: 600 13px system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; opacity: .85; margin-bottom: 6px; }
+.pie strong { display: block; font-size: 30px; line-height: 1.2; }
+.slide.activa .pie { animation: aparecer 1s .3s ease both; }
+
+.pista { position: absolute; bottom: 14px; width: 100%; text-align: center; color: #fff8; font: 13px system-ui, sans-serif; z-index: 3; }
+
+/* ---------- Final ---------- */
+.final {
+  position: fixed; inset: 0; z-index: 10; overflow: hidden;
+  display: grid; place-items: center; padding: 32px 24px;
+  background: radial-gradient(circle at 50% 30%, #b3263a 0%, #5a0f1c 55%, #2a060c 100%);
+  color: #fff; text-align: center;
+}
+.final-texto { max-width: 520px; position: relative; z-index: 2; }
+.linea { font-size: 22px; line-height: 1.5; margin-bottom: 18px; text-shadow: 0 2px 14px #5a0f1c; }
+.linea.grande { font-size: 44px; font-weight: bold; margin-top: 18px; }
+.linea.grande.aparecer { animation: aparecer 1s ease forwards, pulso 1.8s 1.2s ease-in-out infinite; }
+@keyframes pulso { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.boton-claro { background: #fff2; border: 1px solid #fff6; position: relative; z-index: 2; max-width: 320px; margin: 12px auto 0; }
+
+.lluvia { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.lluvia span { position: absolute; top: -10vh; animation: lluvia linear forwards; }
+@keyframes lluvia { to { transform: translateY(120vh) rotate(25deg); } }
+
+/* ---------- Otros ---------- */
+.aviso-modo {
+  background: #ffe08a; color: #5a4300; font: 600 13px system-ui, sans-serif;
+  padding: 8px 12px; border-radius: 8px; margin-bottom: 16px; text-align: center;
+}
+.admin { text-align: left; }
+.admin pre { background: #2a060c; color: #ffe; padding: 16px; border-radius: 10px; font-size: 13px; white-space: pre-wrap; word-break: break-word; }

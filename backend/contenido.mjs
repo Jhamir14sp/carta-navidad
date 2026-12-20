@@ -20,6 +20,6 @@ export const sorpresa = {
     'Aquí va el segundo párrafo.',
   ],
   // Rutas de imágenes (puedes ponerlas en /web/fotos/ con nombres difíciles de adivinar)
-  fotos: [] as string[],
+  fotos: [],
   firma: 'Con amor, tu nombre',
 };

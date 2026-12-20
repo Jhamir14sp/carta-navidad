@@ -88,7 +88,11 @@ export const handler = async (event) => {
   }
 
   // ---------- Ya es Navidad (o modo prueba / preview)
-  if (!esPreview && !cfg.MODO_PRUEBA) {
+  let intentosAntes = 0;
+  if (esPreview || cfg.MODO_PRUEBA) {
+    const { Item } = await db.send(new GetCommand({ TableName: cfg.TABLA, Key: PK }));
+    intentosAntes = Number(Item?.intentosAntes ?? 0);
+  } else {
     const { Attributes } = await db.send(new UpdateCommand({
       TableName: cfg.TABLA,
       Key: PK,
@@ -96,6 +100,7 @@ export const handler = async (event) => {
       ExpressionAttributeValues: { ':uno': 1, ':hora': horaLima() },
       ReturnValues: 'ALL_NEW',
     }));
+    intentosAntes = Number(Attributes?.intentosAntes ?? 0);
     if (Number(Attributes?.visitasDespues) === 1) {
       await avisar(cfg, '🎁 ¡Abrió la sorpresa!',
         `La carta se abrió por primera vez.\nHora (Lima): ${horaLima()}\nIntentos antes de tiempo: ${Attributes?.intentosAntes ?? 0}`);
@@ -105,6 +110,7 @@ export const handler = async (event) => {
   return json(200, {
     estado: 'abierto',
     modo: esPreview ? 'preview' : cfg.MODO_PRUEBA ? 'prueba' : 'real',
+    intentosAntes,
     contenido: sorpresa,
   });
 };

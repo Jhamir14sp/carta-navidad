@@ -1,9 +1,0 @@
-Pon aquí las fotos del carrusel con estos nombres exactos (en minúsculas):
-
-  valparaiso-1.jpg  valparaiso-2.jpg  valparaiso-3.jpg
-  vina-1.jpg        vina-2.jpg        vina-3.jpg
-  santiago-1.jpg    santiago-2.jpg    santiago-3.jpg
-
-Recomendado: fotos verticales (tipo celular), de menos de 500 KB cada una.
-Si una foto falta, se muestra una tarjeta de color con un emoji.
-Para cambiar nombres, textos o agregar/quitar fotos: backend/contenido.mjs (sección 2c).

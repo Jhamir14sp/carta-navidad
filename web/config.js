@@ -2,4 +2,3 @@
 window.CONFIG = {
   apiUrl: 'https://q4aeotckhgb4jmzyrhtkddkvxu0yvqqn.lambda-url.us-east-2.on.aws/',
 };
-//clave T63rCxZJgGIY

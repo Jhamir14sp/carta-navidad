@@ -2,8 +2,9 @@
   "name": "carta-navidad",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
+  "type": "module",    
   "scripts": {
+    "build": "bash scripts/build.sh",
     "check": "tsc -p amplify/tsconfig.json --noEmit"
   },
   "devDependencies": {

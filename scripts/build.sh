@@ -22,3 +22,4 @@ mkdir -p dist
 cp -r web/* dist/
 cp amplify_outputs.json dist/
 echo ">> Listo"
+echo "porfin"

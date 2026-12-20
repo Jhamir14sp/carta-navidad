@@ -129,6 +129,10 @@ function mostrarCarrusel(c) {
     img.alt = f.texto;
     img.src = f.src;
     img.onerror = () => s.classList.add('sin-foto');
+    // Fondo difuminado con la misma foto; la foto va al centro en su tamaño real (nunca se estira)
+    const fondo = document.createElement('div');
+    fondo.className = 'fondo';
+    fondo.style.backgroundImage = `url("${f.src}")`;
 
     const emoji = document.createElement('div');
     emoji.className = 'emoji-grande';
@@ -142,7 +146,7 @@ function mostrarCarrusel(c) {
     texto.textContent = f.texto;
     pie.append(lugar, texto);
 
-    s.append(img, emoji, pie);
+    s.append(fondo, img, emoji, pie);
     return s;
   });
   $('slides').replaceChildren(...slides);
